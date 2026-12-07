@@ -1,0 +1,61 @@
+div.shell{
+    margin-top: 2em;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    width: 50%;
+}
+
+div.navigation{
+    text-align: center;
+    font-size: 1.5em;
+    button{
+        margin-left: 1em;
+        margin-right: 1em;
+    }
+
+}
+
+table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+
+thead{
+    border-bottom: 2px black solid;
+    font-weight: bold;
+}
+
+td {
+    text-align: center;
+    padding: 1em;
+    height: 1em;
+    box-sizing: border-box;
+}
+
+.today{
+    border: 2px blue solid;
+}
+
+.holiday{
+    background-color: crimson;
+    color: whitesmoke;
+}
+
+.event{
+    background-color: dodgerblue;
+    color: whitesmoke;
+}
+
+.test{
+    background-color: forestgreen;
+    color: whitesmoke;
+}
+
+li {
+    border-radius: 10px;
+    list-style-type: none;
+    padding: 0.5em;
+    margin-bottom: 0.2em;
+}

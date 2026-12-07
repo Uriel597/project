@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="shell">
+        <div class="navigation">
+            <button id="prev" onclick="prev()">＜</button>
+            <span id="dayHeader"></span>
+            <button id="next" onclick="next()">＞</button>
+        </div>
+            <table>
+                <thead>
+                    <td>日</td>
+                    <td>月</td>
+                    <td>火</td>
+                    <td>水</td>
+                    <td>木</td>
+                    <td>金</td>
+                    <td>土</td>
+                </thead>
+                <tbody id="calendar-body">
+                    <!-- blank -->
+                </tbody>
+            </table>
+            <p>今月のイベント一覧</p>
+            <ul id="eventList"></ul>
+
+            <form>
+                <p>新規イベント</p>
+                <span>タイトル　：</span>
+                <input type="text" name="name" placeholder="ここにイベントの名前を" required>
+                <br>
+                <span>開始日　　：</span>
+                <input type="text" name="begin" placeholder="YYYY-MM-DD" required>
+                <br>
+                <span>終了日　　：</span>
+                <input type="text" name="over" placeholder="YYYY-MM-DD" required>
+                <br>
+                <span>カテゴリー：</span>
+                <select name="category" required>
+                    <option selected disabled hidden>選んでください</option>
+                    <option value="event">一般</option>
+                    <option value="holiday">休み</option>
+                    <option value="test">試験</option>
+                </select>
+
+                <br>
+                <input type="button" onclick="newEvent(this.form.name.value, this.form.begin.value, 
+                this.form.over.value, this.form.category.value)" 
+                value="+追加">
+            </form>
+    </div>
+<script src="./script.js"></script>
+</body>
+</html>
