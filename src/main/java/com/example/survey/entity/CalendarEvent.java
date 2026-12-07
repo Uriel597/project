@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "calendar_events")
+@Table(name = "events")
 @Getter
 @Setter
 @NoArgsConstructor
