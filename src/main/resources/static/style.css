@@ -59,3 +59,76 @@ li {
     padding: 0.5em;
     margin-bottom: 0.2em;
 }
+
+div.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+}
+
+div.header-bar h1 {
+    font-size: 1.3em;
+    margin: 0;
+}
+
+button.loan-toggle {
+    padding: 0.5em 1em;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: dodgerblue;
+    color: whitesmoke;
+    border: none;
+    border-radius: 5px;
+}
+
+div.loan-section {
+    border: 1px solid #999;
+    border-radius: 5px;
+    padding: 1em;
+    margin-bottom: 1.5em;
+    background-color: #fafafa;
+}
+
+p.section-title {
+    font-weight: bold;
+    margin-bottom: 0.5em;
+}
+
+table.loan-table td {
+    padding: 0.5em;
+    font-size: 0.9em;
+}
+
+table.loan-table button {
+    padding: 0.3em 0.8em;
+    cursor: pointer;
+    background-color: crimson;
+    color: whitesmoke;
+    border: none;
+    border-radius: 5px;
+}
+
+#loanForm input[type="text"],
+#loanForm input[type="number"],
+#loanForm select {
+    margin-bottom: 0.5em;
+}
+
+#loanForm input[type="number"] {
+    width: 6em;
+}
+
+span.duration-unit {
+    font-size: 0.9em;
+    color: #555;
+}
+
+#loanForm input[type="button"] {
+    padding: 0.4em 1.2em;
+    cursor: pointer;
+    background-color: dodgerblue;
+    color: whitesmoke;
+    border: none;
+    border-radius: 5px;
+}

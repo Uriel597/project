@@ -4,6 +4,8 @@ const monthList = ["01月", "02月", "03月", "04月", "05月", "06月", "07月"
 const eventList = document.getElementById("eventList");
 
 const API_EVENTS_URL = "/api/events";
+const API_STUDENTS_URL = "/api/students";
+const API_LOANS_URL = "/api/laptop-loans";
 
 const periodEvents = [
   { title: "前期授業開始", start: new Date(2026, 3, 13), end: new Date(2026, 3, 13), type: "event" },
@@ -218,4 +220,260 @@ async function initCalendar() {
   generateCalendar();
 }
 
+// ===== Laptop loan screen =====
+
+let cachedStudents = [];
+let cachedActiveLoans = [];
+
+function formatJapaneseDate(dateString) {
+  if (!dateString) return "－";
+  const [year, month, day] = dateString.substring(0, 10).split("-").map(Number);
+  return year + "年" + month + "月" + day + "日";
+}
+
+function toIsoDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return year + "-" + month + "-" + day;
+}
+
+function toggleLoanSection() {
+  const section = document.getElementById("loanSection");
+  section.hidden = !section.hidden;
+  if (!section.hidden) {
+    setDefaultLoanDate();
+    refreshLoanScreen();
+  }
+}
+
+async function fetchStudents() {
+  try {
+    const response = await fetch(API_STUDENTS_URL);
+    if (!response.ok) {
+      throw new Error("Failed to fetch students");
+    }
+    cachedStudents = await response.json();
+  } catch (error) {
+    console.error("Error loading students:", error);
+    cachedStudents = [];
+  }
+}
+
+async function fetchActiveLoans() {
+  try {
+    const response = await fetch(API_LOANS_URL + "?status=active");
+    if (!response.ok) {
+      throw new Error("Failed to fetch loans");
+    }
+    cachedActiveLoans = await response.json();
+  } catch (error) {
+    console.error("Error loading loans:", error);
+    cachedActiveLoans = [];
+  }
+}
+
+function findStudentName(studentId) {
+  const student = cachedStudents.find((s) => s.studentId === studentId);
+  if (student) {
+    return student.className + "組 " + student.attendanceNo + "番 " + student.name;
+  }
+  return "不明な生徒";
+}
+
+function renderLoanList() {
+  const body = document.getElementById("loanListBody");
+  body.innerHTML = "";
+
+  if (cachedActiveLoans.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = "貸出中のパソコンはありません。";
+    row.append(cell);
+    body.append(row);
+    return;
+  }
+
+  cachedActiveLoans.forEach((loan) => {
+    const row = document.createElement("tr");
+
+    const nameCell = document.createElement("td");
+    nameCell.textContent = findStudentName(loan.studentId);
+    row.append(nameCell);
+
+    const laptopCell = document.createElement("td");
+    laptopCell.textContent = loan.laptopNo;
+    row.append(laptopCell);
+
+    const loanDateCell = document.createElement("td");
+    loanDateCell.textContent = formatJapaneseDate(loan.loanDate);
+    row.append(loanDateCell);
+
+    const dueDateCell = document.createElement("td");
+    dueDateCell.textContent = formatJapaneseDate(loan.dueDate);
+    row.append(dueDateCell);
+
+    const actionCell = document.createElement("td");
+    const returnButton = document.createElement("button");
+    returnButton.textContent = "返却する";
+    returnButton.onclick = function () {
+      returnLoan(loan.id);
+    };
+    actionCell.append(returnButton);
+    row.append(actionCell);
+
+    body.append(row);
+  });
+}
+
+function parseIsoDate(dateString) {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function addMonthsClamped(date, months) {
+  const target = new Date(date.getFullYear(), date.getMonth() + months, 1);
+  const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  return new Date(target.getFullYear(), target.getMonth(), Math.min(date.getDate(), lastDay));
+}
+
+function setDefaultLoanDate() {
+  const loanInput = document.getElementById("loanLoanDate");
+  if (!loanInput.value) {
+    loanInput.value = toIsoDate(new Date());
+  }
+}
+
+function validateLoanDates() {
+  const loanValue = document.getElementById("loanLoanDate").value;
+  const returnValue = document.getElementById("loanReturnDate").value;
+
+  if (!loanValue) {
+    alert("貸出日を入力してください。");
+    return false;
+  }
+  if (!returnValue) {
+    alert("返却日を入力してください。");
+    return false;
+  }
+
+  const loanDate = parseIsoDate(loanValue);
+  const returnDate = parseIsoDate(returnValue);
+
+  if (returnDate.getTime() <= loanDate.getTime()) {
+    alert("返却日は貸出日より後の日付を指定してください。");
+    return false;
+  }
+
+  const maxDate = addMonthsClamped(loanDate, 2);
+  if (returnDate.getTime() > maxDate.getTime()) {
+    alert("返却日は貸出日から2か月以内の日付を指定してください。");
+    return false;
+  }
+
+  return true;
+}
+
+async function refreshLoanScreen() {
+  await Promise.all([fetchStudents(), fetchActiveLoans()]);
+  renderLoanList();
+}
+
+async function createLoan() {
+  const className = document.getElementById("loanClassName").value.trim();
+  const attendanceNoRaw = document.getElementById("loanAttendanceNo").value;
+  const name = document.getElementById("loanName").value.trim();
+  const laptopNo = document.getElementById("loanLaptopNo").value.trim();
+  const loanDate = document.getElementById("loanLoanDate").value;
+  const returnDate = document.getElementById("loanReturnDate").value;
+  const reason = document.getElementById("loanReason").value.trim();
+
+  if (!className) {
+    alert("クラスを入力してください。");
+    return;
+  }
+  if (!attendanceNoRaw || Number(attendanceNoRaw) < 1) {
+    alert("出席番号を入力してください。");
+    return;
+  }
+  if (!name) {
+    alert("名前を入力してください。");
+    return;
+  }
+  if (!laptopNo) {
+    alert("パソコン番号を入力してください。");
+    return;
+  }
+  if (!validateLoanDates()) {
+    return;
+  }
+
+  const payload = {
+    className: className,
+    attendanceNo: Number(attendanceNoRaw),
+    name: name,
+    laptopNo: laptopNo,
+    loanDate: loanDate,
+    returnDate: returnDate,
+    reason: reason
+  };
+
+  try {
+    const response = await fetch(API_LOANS_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.message || "貸出の登録に失敗しました。");
+      return;
+    }
+
+    document.getElementById("loanForm").reset();
+    setDefaultLoanDate();
+    alert("貸出を登録しました。\n返却期限：" + formatJapaneseDate(data.dueDate));
+    await refreshLoanScreen();
+  } catch (error) {
+    console.error("Error creating loan:", error);
+    alert("サーバーとの通信に失敗しました。");
+  }
+}
+
+async function returnLoan(loanId) {
+  if (!confirm("返却処理を行いますか？")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(API_LOANS_URL + "/" + loanId + "/return", {
+      method: "POST"
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.message || "返却処理に失敗しました。");
+      return;
+    }
+
+    alert("返却を登録しました。");
+    await refreshLoanScreen();
+  } catch (error) {
+    console.error("Error returning loan:", error);
+    alert("サーバーとの通信に失敗しました。");
+  }
+}
+
+async function initLoanScreen() {
+  setDefaultLoanDate();
+  await fetchStudents();
+}
+
 initCalendar();
+initLoanScreen();
