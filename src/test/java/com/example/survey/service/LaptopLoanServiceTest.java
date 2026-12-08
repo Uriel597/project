@@ -177,4 +177,28 @@ class LaptopLoanServiceTest {
 
         assertEquals("このパソコンは現在貸出中です。", ex.getMessage());
     }
+
+    @Test
+    void findActiveLoansOnlyForGivenClass() {
+        LaptopLoan loan = new LaptopLoan();
+        when(laptopLoanRepository.findActiveByStudentClassName("1A")).thenReturn(List.of(loan));
+
+        List<LaptopLoan> loans = laptopLoanService.findLoans("active", "1A");
+
+        assertEquals(1, loans.size());
+        assertEquals(loan, loans.get(0));
+    }
+
+    @Test
+    void findLoansWithoutStatusReturnsAllLoansOfClass() {
+        when(laptopLoanRepository.findByStudentClassName("2A")).thenReturn(List.of(new LaptopLoan()));
+
+        assertEquals(1, laptopLoanService.findLoans(null, "2A").size());
+    }
+
+    @Test
+    void findLoansWithoutClassReturnsEmpty() {
+        assertTrue(laptopLoanService.findLoans("active", null).isEmpty());
+        assertTrue(laptopLoanService.findLoans("active", "  ").isEmpty());
+    }
 }

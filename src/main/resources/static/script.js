@@ -288,7 +288,7 @@ function renderLoanList() {
   if (cachedActiveLoans.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = 4;
     cell.textContent = "貸出中のパソコンはありません。";
     row.append(cell);
     body.append(row);
@@ -313,15 +313,6 @@ function renderLoanList() {
     const dueDateCell = document.createElement("td");
     dueDateCell.textContent = formatJapaneseDate(loan.dueDate);
     row.append(dueDateCell);
-
-    const actionCell = document.createElement("td");
-    const returnButton = document.createElement("button");
-    returnButton.textContent = "返却する";
-    returnButton.onclick = function () {
-      returnLoan(loan.id);
-    };
-    actionCell.append(returnButton);
-    row.append(actionCell);
 
     body.append(row);
   });
@@ -441,31 +432,6 @@ async function createLoan() {
     await refreshLoanScreen();
   } catch (error) {
     console.error("Error creating loan:", error);
-    alert("サーバーとの通信に失敗しました。");
-  }
-}
-
-async function returnLoan(loanId) {
-  if (!confirm("返却処理を行いますか？")) {
-    return;
-  }
-
-  try {
-    const response = await fetch(API_LOANS_URL + "/" + loanId + "/return", {
-      method: "POST"
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      alert(data.message || "返却処理に失敗しました。");
-      return;
-    }
-
-    alert("返却を登録しました。");
-    await refreshLoanScreen();
-  } catch (error) {
-    console.error("Error returning loan:", error);
     alert("サーバーとの通信に失敗しました。");
   }
 }

@@ -14,10 +14,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.survey.controller.LoginController;
 import com.example.survey.entity.LaptopLoan;
+import com.example.survey.entity.Student;
 import com.example.survey.form.LaptopLoanForm;
 import com.example.survey.service.LaptopLoanService;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -29,8 +32,13 @@ public class LaptopLoanApiController {
     private final LaptopLoanService laptopLoanService;
 
     @GetMapping
-    public List<LaptopLoan> getLoans(@RequestParam(required = false) String status) {
-        return laptopLoanService.findLoans(status);
+    public List<LaptopLoan> getLoans(
+            @RequestParam(required = false) String status,
+            HttpSession session
+    ) {
+        Student loginStudent = (Student) session.getAttribute(LoginController.SESSION_LOGIN_STUDENT);
+        String className = loginStudent == null ? null : loginStudent.getClassName();
+        return laptopLoanService.findLoans(status, className);
     }
 
     @PostMapping

@@ -1,51 +1,67 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
     <div class="shell">
         <div class="header-bar">
             <h1>学校支援アプリ</h1>
+            <div class="session-bar" th:if="${session.loginStudent != null}">
+                <span class="session-student"
+                    th:text="${session.loginStudent.className} + '組 ' + ${session.loginStudent.attendanceNo} + '番 ' + ${session.loginStudent.name}">山田太郎</span>
+                <a class="logout-link" href="/logout">ログアウト</a>
+            </div>
             <button id="loanToggle" class="loan-toggle" onclick="toggleLoanSection()">パソコン貸出</button>
         </div>
 
         <div id="loanSection" class="loan-section" hidden>
             <p class="section-title">パソコンの貸出・返却</p>
 
-            <form id="loanForm">
-                <span>クラス　　　：</span>
-                <input type="text" id="loanClassName" name="className" maxlength="2"
-                    placeholder="1A" required>
-                <br>
-                <span>出席番号　　：</span>
-                <input type="number" id="loanAttendanceNo" name="attendanceNo" min="1"
-                    placeholder="1" required>
-                <br>
-                <span>名前　　　　：</span>
-                <input type="text" id="loanName" name="name" maxlength="50"
-                    placeholder="仮乃生徒" required>
-                <br>
-                <span>パソコン番号：</span>
-                <input type="text" id="loanLaptopNo" name="laptopNo" maxlength="20"
-                    placeholder="25AS001" required>
-                <br>
-                <span>貸出日　　　：</span>
-                <input type="date" id="loanLoanDate" name="loanDate" required>
-                <br>
-                <span>返却日　　　：</span>
-                <input type="date" id="loanReturnDate" name="returnDate"
-                    onchange="validateLoanDates()" required>
-                <span class="duration-unit">（貸出日の翌日〜2か月以内）</span>
-                <br>
-                <span>理由　　　　：</span>
-                <input type="text" id="loanReason" name="reason" placeholder="持帰り用"
-                    maxlength="200">
-                <br>
-                <input type="button" onclick="createLoan()" value="貸出する">
+            <form id="loanForm" class="loan-form">
+                <div class="form-field">
+                    <label for="loanClassName">クラス</label>
+                    <input type="text" id="loanClassName" name="className" maxlength="2"
+                        placeholder="1A" th:value="${session.loginStudent.className}" required>
+                </div>
+                <div class="form-field">
+                    <label for="loanAttendanceNo">出席番号</label>
+                    <input type="number" id="loanAttendanceNo" name="attendanceNo" min="1"
+                        placeholder="1" th:value="${session.loginStudent.attendanceNo}" required>
+                </div>
+                <div class="form-field">
+                    <label for="loanName">名前</label>
+                    <input type="text" id="loanName" name="name" maxlength="50"
+                        placeholder="仮乃生徒" th:value="${session.loginStudent.name}" required>
+                </div>
+                <div class="form-field">
+                    <label for="loanLaptopNo">パソコン番号</label>
+                    <input type="text" id="loanLaptopNo" name="laptopNo" maxlength="20"
+                        placeholder="25AS001" required>
+                </div>
+                <div class="form-field">
+                    <label for="loanLoanDate">貸出日</label>
+                    <input type="date" id="loanLoanDate" name="loanDate" required>
+                </div>
+                <div class="form-field">
+                    <label for="loanReturnDate">返却日</label>
+                    <div class="field-group">
+                        <input type="date" id="loanReturnDate" name="returnDate"
+                            onchange="validateLoanDates()" required>
+                        <span class="duration-unit">（貸出日の翌日〜2か月以内）</span>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="loanReason">理由</label>
+                    <input type="text" id="loanReason" name="reason" placeholder="持帰り用"
+                        maxlength="200">
+                </div>
+                <div class="form-actions">
+                    <input type="button" class="loan-submit" onclick="createLoan()" value="貸出する">
+                </div>
             </form>
 
             <p class="section-title">貸出中の一覧</p>
@@ -56,7 +72,6 @@
                         <td>パソコン番号</td>
                         <td>貸出日</td>
                         <td>返却期限</td>
-                        <td>操作</td>
                     </tr>
                 </thead>
                 <tbody id="loanListBody">
@@ -112,6 +127,6 @@
                 value="+追加">
             </form>
     </div>
-<script src="./script.js"></script>
+<script src="./script.js?v=2"></script>
 </body>
 </html>

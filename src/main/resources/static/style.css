@@ -6,6 +6,12 @@ div.shell{
     width: 50%;
 }
 
+body {
+    font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+    color: #333;
+    margin: 0;
+}
+
 div.navigation{
     text-align: center;
     font-size: 1.5em;
@@ -82,53 +88,223 @@ button.loan-toggle {
     border-radius: 5px;
 }
 
+button.loan-toggle:hover {
+    background-color: #1c7ae6;
+}
+
 div.loan-section {
-    border: 1px solid #999;
-    border-radius: 5px;
-    padding: 1em;
+    border: none;
+    border-radius: 10px;
+    padding: 1.5em;
     margin-bottom: 1.5em;
-    background-color: #fafafa;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 p.section-title {
     font-weight: bold;
-    margin-bottom: 0.5em;
+    margin: 0 0 1em;
+    padding-bottom: 0.5em;
+    border-bottom: 2px solid dodgerblue;
+    color: #333;
+}
+
+table.loan-table thead td {
+    background-color: #f5f7fa;
+    color: #555;
+    font-size: 0.85em;
+    border-bottom: 2px solid #ddd;
+}
+
+table.loan-table tbody tr:nth-child(even) {
+    background-color: #fafbfc;
 }
 
 table.loan-table td {
-    padding: 0.5em;
+    padding: 0.6em;
     font-size: 0.9em;
+    border-bottom: 1px solid #eee;
 }
 
-table.loan-table button {
-    padding: 0.3em 0.8em;
-    cursor: pointer;
-    background-color: crimson;
-    color: whitesmoke;
-    border: none;
-    border-radius: 5px;
+form.loan-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7em;
+    margin-bottom: 1.5em;
 }
 
-#loanForm input[type="text"],
-#loanForm input[type="number"],
-#loanForm select {
-    margin-bottom: 0.5em;
+form.loan-form .form-field {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
 }
 
-#loanForm input[type="number"] {
-    width: 6em;
-}
-
-span.duration-unit {
-    font-size: 0.9em;
+form.loan-form label {
+    flex: 0 0 8em;
+    text-align: right;
+    font-size: 0.95em;
     color: #555;
 }
 
-#loanForm input[type="button"] {
-    padding: 0.4em 1.2em;
+form.loan-form input[type="text"],
+form.loan-form input[type="number"],
+form.loan-form input[type="date"] {
+    flex: 0 0 14em;
+    padding: 0.4em 0.6em;
+    font-size: 0.95em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+form.loan-form input[type="number"] {
+    flex: 0 0 6em;
+}
+
+form.loan-form .field-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+
+form.loan-form .field-group input {
+    flex: 0 0 14em;
+}
+
+form.loan-form .form-actions {
+    padding-left: 8.8em;
+}
+
+span.duration-unit {
+    font-size: 0.85em;
+    color: #777;
+}
+
+input.loan-submit {
+    padding: 0.5em 1.6em;
+    font-size: 1em;
     cursor: pointer;
     background-color: dodgerblue;
     color: whitesmoke;
     border: none;
     border-radius: 5px;
+}
+
+input.loan-submit:hover {
+    background-color: #1c7ae6;
+}
+
+div.session-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-left: auto;
+    margin-right: 1em;
+    font-size: 0.95em;
+}
+
+a.logout-link {
+    padding: 0.4em 1em;
+    text-decoration: none;
+    background-color: crimson;
+    color: whitesmoke;
+    border-radius: 5px;
+}
+
+body.login-page {
+    background-color: #f0f2f5;
+}
+
+div.login-shell {
+    margin-top: 8vh;
+    margin-left: auto;
+    margin-right: auto;
+    width: 22em;
+    max-width: 90%;
+}
+
+div.login-card {
+    border: none;
+    border-radius: 10px;
+    padding: 2.5em 2em;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+h1.login-title {
+    font-size: 1.25em;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+    color: #1f6feb;
+}
+
+p.login-subtitle {
+    text-align: center;
+    color: #888;
+    margin: 0.3em 0 1.5em;
+    font-size: 0.9em;
+    letter-spacing: 0.3em;
+}
+
+p.login-error {
+    background-color: #fdecea;
+    color: #c62828;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    padding: 0.6em 0.8em;
+    font-size: 0.9em;
+    margin-bottom: 1em;
+}
+
+div.login-field {
+    margin-bottom: 1.1em;
+}
+
+form#loginForm label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 0.35em;
+}
+
+form#loginForm select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.55em 0.6em;
+    font-size: 1em;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+form#loginForm select:focus {
+    border-color: dodgerblue;
+    outline: none;
+}
+
+form#loginForm select:disabled {
+    background-color: #f5f5f5;
+    color: #aaa;
+}
+
+form#loginForm button.login-button {
+    display: block;
+    width: 100%;
+    padding: 0.7em;
+    margin-top: 1.4em;
+    font-size: 1em;
+    font-weight: bold;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    background-color: dodgerblue;
+    color: whitesmoke;
+    border: none;
+    border-radius: 6px;
+}
+
+form#loginForm button.login-button:hover {
+    background-color: #1c7ae6;
 }

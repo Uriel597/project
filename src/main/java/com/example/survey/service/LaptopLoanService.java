@@ -28,11 +28,17 @@ public class LaptopLoanService {
         return studentRepository.findByGraduatedFlagFalseOrderByClassNameAscAttendanceNoAsc();
     }
 
-    public List<LaptopLoan> findLoans(String status) {
-        if ("active".equalsIgnoreCase(status)) {
-            return laptopLoanRepository.findByReturnedDateIsNullOrderByLoanDateDesc();
+    public List<LaptopLoan> findLoans(String status, String className) {
+        if (className == null || className.isBlank()) {
+            return List.of();
         }
-        return laptopLoanRepository.findAllByOrderByLoanDateDesc();
+
+        String trimmedClassName = className.trim();
+
+        if ("active".equalsIgnoreCase(status)) {
+            return laptopLoanRepository.findActiveByStudentClassName(trimmedClassName);
+        }
+        return laptopLoanRepository.findByStudentClassName(trimmedClassName);
     }
 
     @Transactional
